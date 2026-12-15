@@ -120,16 +120,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/app-ads.txt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#A1A1AA] hover:text-[#00D4FF] transition-colors"
-                >
-                  Ads (app-ads.txt)
-                </a>
-              </li>
             </ul>
           </div>
 
