@@ -13,7 +13,6 @@ export function GET() {
     { path: "/support", priority: "0.8", changefreq: "monthly" },
     { path: "/privacy-policy", priority: "0.5", changefreq: "monthly" },
     { path: "/terms-and-conditions", priority: "0.5", changefreq: "monthly" },
-    { path: "/data-deletion", priority: "0.5", changefreq: "monthly" },
   ];
 
   const urls = routes

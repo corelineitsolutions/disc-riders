@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Play, Volume2, VolumeX, X, Film, Info } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
-import { trackEvent } from "@/lib/analytics";
 
 export function TrailerSection() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -30,7 +29,6 @@ export function TrailerSection() {
   }, [modalOpen]);
 
   const handleOpenTrailer = () => {
-    trackEvent("trailer_view", { placement: "trailer_section" });
     setModalOpen(true);
   };
 

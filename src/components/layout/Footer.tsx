@@ -109,7 +109,6 @@ export function Footer() {
                 { label: "Privacy Policy", href: "/privacy-policy" },
                 { label: "Terms and Conditions", href: "/terms-and-conditions" },
                 { label: "Contact Us", href: "/contact" },
-                { label: "Data Deletion", href: "/data-deletion" },
                 { label: "Game Support", href: "/support" },
               ].map((link) => (
                 <li key={link.href}>
@@ -121,6 +120,16 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/app-ads.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#A1A1AA] hover:text-[#00D4FF] transition-colors"
+                >
+                  Ads (app-ads.txt)
+                </a>
+              </li>
             </ul>
           </div>
 

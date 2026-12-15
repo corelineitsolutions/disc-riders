@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     unoptimized: false,
   },
+  outputFileTracingIncludes: {
+    "/app-ads.txt": ["./app-ads.txt"],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
 };

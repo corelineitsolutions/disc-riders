@@ -8,7 +8,6 @@ import { siteConfig } from "@/config/site";
 import { AppIcon } from "@/components/brand/AppIcon";
 import { StoreButtons } from "@/components/ui/StoreButtons";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-import { trackEvent } from "@/lib/analytics";
 
 export function DownloadSection() {
   const { qrTargetUrl, googlePlay, appStore } = siteConfig.stores;
@@ -99,11 +98,6 @@ export function DownloadSection() {
                       href={primaryActionHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent("download_cta_click", {
-                          placement: "download_section_primary",
-                        })
-                      }
                       className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#FF6B00] px-7 py-4 font-display text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_32px_rgba(0,212,255,0.35)] hover:scale-[1.02] transition-transform"
                     >
                       DOWNLOAD NOW &amp; ENTER THE ARENA
@@ -112,11 +106,6 @@ export function DownloadSection() {
                   ) : (
                     <Link
                       href={primaryActionHref}
-                      onClick={() =>
-                        trackEvent("download_cta_click", {
-                          placement: "download_section_primary_pending",
-                        })
-                      }
                       className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#FF6B00] px-7 py-4 font-display text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_32px_rgba(0,212,255,0.35)] hover:scale-[1.02] transition-transform"
                     >
                       DOWNLOAD NOW &amp; ENTER THE ARENA
@@ -125,7 +114,7 @@ export function DownloadSection() {
                   )}
                 </div>
 
-                <StoreButtons variant="section" align="left" />
+                <StoreButtons align="left" />
               </div>
 
               {/* Right Mockup + QR Code Column */}

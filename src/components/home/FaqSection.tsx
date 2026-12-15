@@ -43,7 +43,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     id: "contact-support",
     question: "How can I contact game support?",
-    answer: `You can reach ${siteConfig.company.name} through our dedicated Game Support page (/support) or Contact Us page (/contact) for technical support, gameplay issues, bug reports, or privacy requests.`,
+    answer: `You can reach ${siteConfig.company.name} directly via email (${siteConfig.company.supportEmail}), telephone (${siteConfig.company.mobileNumber}), or through our Game Support (/support) and Contact Us (/contact) pages.`,
   },
 ];
 

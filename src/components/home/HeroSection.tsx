@@ -7,7 +7,6 @@ import { Play, ArrowDownRight, Disc3, ShieldAlert } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { SpinningDisc3D } from "@/components/visuals/SpinningDisc3D";
 import { StoreButtons } from "@/components/ui/StoreButtons";
-import { trackEvent } from "@/lib/analytics";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -100,9 +99,6 @@ export function HeroSection() {
             >
               <Link
                 href="#download"
-                onClick={() =>
-                  trackEvent("download_cta_click", { placement: "hero_primary" })
-                }
                 className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#FF6B00] px-7 py-4 font-display text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_32px_rgba(0,212,255,0.35)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_44px_rgba(0,212,255,0.55)]"
               >
                 <span>Download Now</span>
@@ -111,9 +107,6 @@ export function HeroSection() {
 
               <Link
                 href="#gameplay"
-                onClick={() =>
-                  trackEvent("trailer_view", { placement: "hero_secondary" })
-                }
                 className="group inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-[#111827]/75 px-6 py-4 font-heading text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all duration-300 hover:border-[#00D4FF]/60 hover:bg-[#00D4FF]/10"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF6B00]/20 text-[#FF6B00] group-hover:bg-[#FF6B00] group-hover:text-white transition-colors">
@@ -130,7 +123,7 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.34 }}
               className="pt-2"
             >
-              <StoreButtons variant="hero" align="left" />
+              <StoreButtons align="left" />
             </motion.div>
           </div>
 

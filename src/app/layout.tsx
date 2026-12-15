@@ -5,7 +5,6 @@ import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CursorDiscTracker } from "@/components/visuals/CursorDiscTracker";
-import { AnalyticsConsentBanner } from "@/components/analytics/AnalyticsConsentBanner";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -77,9 +76,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  verification: siteConfig.analytics.googleSiteVerification
-    ? { google: siteConfig.analytics.googleSiteVerification }
-    : undefined,
 };
 
 export default function RootLayout({
@@ -105,7 +101,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <AnalyticsConsentBanner />
       </body>
     </html>
   );

@@ -23,14 +23,12 @@ const cleanEnv = (val?: string): string => (val ?? "").trim();
 
 const googlePlayUrl = cleanEnv(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL);
 const appStoreUrl = cleanEnv(process.env.NEXT_PUBLIC_APP_STORE_URL);
-const companyWebsite =
-  cleanEnv(process.env.NEXT_PUBLIC_COMPANY_WEBSITE) || "";
+const companyWebsite = cleanEnv(process.env.NEXT_PUBLIC_COMPANY_WEBSITE) || "";
 const supportEmail =
   cleanEnv(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) || "discriders800@gmail.com";
-const privacyEmail =
-  cleanEnv(process.env.NEXT_PUBLIC_PRIVACY_EMAIL) || supportEmail;
 const mobileNumber =
   cleanEnv(process.env.NEXT_PUBLIC_MOBILE_NUMBER) || "8624851123";
+const whatsappNumber = cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "";
 const officeAddress =
   cleanEnv(process.env.NEXT_PUBLIC_OFFICE_ADDRESS) ||
   "406 B Wing, City Vista Complex, Kharadi, Pune";
@@ -39,13 +37,11 @@ const businessHours =
 const mapsUrl =
   cleanEnv(process.env.NEXT_PUBLIC_MAPS_URL) ||
   "https://www.google.com/maps/search/?api=1&query=406+B+Wing+City+Vista+Complex+Kharadi+Pune";
-const mapsEmbedUrl =
-  cleanEnv(process.env.NEXT_PUBLIC_MAPS_EMBED_URL) ||
-  "https://maps.google.com/maps?q=City%20Vista%20Complex%20Kharadi%20Pune&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
 export const siteConfig = {
   siteUrl:
-    cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) || "https://discrider.example.com",
+    cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) ||
+    "https://discrider.example.com",
   game: {
     name: cleanEnv(process.env.NEXT_PUBLIC_GAME_NAME) || "Disc Rider",
     fullTitle: "Disc Rider — Ultimate Disc Battle Arena",
@@ -54,8 +50,8 @@ export const siteConfig = {
       "Enter the ultimate disc battle arena! Throw spinning discs, destroy your opponent's defenses, dodge incoming attacks, and dominate the battlefield.",
     genre: "Action Strategy / Disc Combat",
     /**
-     * Asset paths inside `/public`. Set to a valid image path once official
-     * branding assets are placed in `public/assets/`.
+     * Self-hosted asset paths inside `/public`. Set to a valid image or video
+     * path once official branding assets are placed in `public/assets/`.
      */
     assets: {
       logoSrc: "", // e.g. "/assets/brand/disc-rider-logo.png"
@@ -130,8 +126,8 @@ export const siteConfig = {
       isConfirmed: Boolean(appStoreUrl),
     },
     /**
-     * Optional official landing/download redirect URL used for the QR code when
-     * store links or an official universal download link are confirmed.
+     * Optional official download URL used to render the QR code once store
+     * links or an official download link are confirmed.
      */
     qrTargetUrl:
       googlePlayUrl ||
@@ -142,34 +138,28 @@ export const siteConfig = {
 
   company: {
     name: cleanEnv(process.env.NEXT_PUBLIC_COMPANY_NAME) || "Coreline IT Solutions",
-    officeAddress:
-      officeAddress || "[Complete Official Office Address — Confirmation Pending]",
+    officeAddress,
     hasConfirmedAddress: Boolean(officeAddress),
-    mobileNumber:
-      mobileNumber || "[Official Contact Number — Confirmation Pending]",
+    mobileNumber,
     hasConfirmedMobile: Boolean(mobileNumber),
     mobileHref: mobileNumber
       ? `tel:${mobileNumber.replace(/[^\d+]/g, "")}`
       : "",
-    supportEmail:
-      supportEmail || "[Official Support Email — Confirmation Pending]",
+    whatsappNumber,
+    hasConfirmedWhatsapp: Boolean(whatsappNumber),
+    whatsappHref: whatsappNumber
+      ? `https://wa.me/${whatsappNumber.replace(/[^\d]/g, "")}`
+      : "",
+    supportEmail,
     hasConfirmedSupportEmail: Boolean(supportEmail),
     supportEmailHref: supportEmail ? `mailto:${supportEmail}` : "",
-    privacyEmail:
-      privacyEmail || "[Official Privacy Email — Confirmation Pending]",
-    hasConfirmedPrivacyEmail: Boolean(privacyEmail),
-    privacyEmailHref: privacyEmail ? `mailto:${privacyEmail}` : "",
     website:
       companyWebsite || "[Official Company Website — Confirmation Pending]",
     hasConfirmedWebsite: Boolean(companyWebsite),
-    businessHours:
-      businessHours || "[Official Working Hours — Confirmation Pending]",
+    businessHours,
     hasConfirmedBusinessHours: Boolean(businessHours),
-    mapsUrl:
-      mapsUrl ||
-      "https://www.google.com/maps/search/?api=1&query=Coreline+IT+Solutions",
+    mapsUrl,
     hasConfirmedMapsUrl: Boolean(mapsUrl),
-    mapsEmbedUrl,
   },
 
   socials: [
@@ -196,20 +186,8 @@ export const siteConfig = {
   ] as SocialLink[],
 
   legal: {
-    effectiveDate: "[Effective Date — Confirm Before Publication]",
+    effectiveDate: "December 15, 2026",
     lastUpdatedDate: "December 15, 2026",
-    jurisdiction: "[Applicable Jurisdiction / Governing Courts — Confirm Before Publication]",
-    dataDeletionProcessingDays: "[Processing Timeframe, e.g., 15–30 days — Confirm Before Publication]",
-  },
-
-  analytics: {
-    ga4Id: cleanEnv(process.env.NEXT_PUBLIC_GA4_ID),
-    gtmId: cleanEnv(process.env.NEXT_PUBLIC_GTM_ID),
-    metaPixelId: cleanEnv(process.env.NEXT_PUBLIC_META_PIXEL_ID),
-    googleAdsId: cleanEnv(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID),
-    googleSiteVerification: cleanEnv(
-      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ),
   },
 
   seoKeywords: [

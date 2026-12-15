@@ -4,17 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { Smartphone, X, Bell, ExternalLink, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { trackEvent } from "@/lib/analytics";
 
 interface StoreButtonsProps {
-  variant?: "hero" | "section";
   align?: "left" | "center";
 }
 
-export function StoreButtons({
-  variant = "hero",
-  align = "left",
-}: StoreButtonsProps) {
+export function StoreButtons({ align = "left" }: StoreButtonsProps) {
   const [modalPlatform, setModalPlatform] = useState<string | null>(null);
 
   const { googlePlay, appStore } = siteConfig.stores;
@@ -24,11 +19,6 @@ export function StoreButtons({
     align === "center" ? "justify-center" : "justify-start";
 
   const handlePendingClick = (platformName: string) => {
-    trackEvent("download_cta_click", {
-      platform: platformName,
-      status: "pending_verification",
-      placement: variant,
-    });
     setModalPlatform(platformName);
   };
 
@@ -40,9 +30,6 @@ export function StoreButtons({
             href={googlePlay.url}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent("google_play_click", { placement: variant })
-            }
             className="group inline-flex items-center gap-3 rounded-xl border border-[#00D4FF]/40 bg-[#111827]/90 px-4 py-2.5 text-left transition-all duration-300 hover:border-[#00D4FF] hover:bg-[#00D4FF]/10 hover:shadow-[0_0_24px_rgba(0,212,255,0.28)]"
           >
             <svg
@@ -93,9 +80,6 @@ export function StoreButtons({
             href={appStore.url}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent("app_store_click", { placement: variant })
-            }
             className="group inline-flex items-center gap-3 rounded-xl border border-[#FF6B00]/40 bg-[#111827]/90 px-4 py-2.5 text-left transition-all duration-300 hover:border-[#FF6B00] hover:bg-[#FF6B00]/10 hover:shadow-[0_0_24px_rgba(255,107,0,0.28)]"
           >
             <Smartphone className="h-6 w-6 shrink-0 text-[#FF6B00]" aria-hidden="true" />

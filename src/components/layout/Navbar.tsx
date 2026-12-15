@@ -6,15 +6,15 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { GameLogo } from "@/components/brand/GameLogo";
-import { trackEvent } from "@/lib/analytics";
 
-const NAV_LINKS = [
+const NAV_LINKS: Array<{ label: string; href: string; openFile?: boolean }> = [
   { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
   { label: "Features", href: "/#features" },
   { label: "Gameplay", href: "/#gameplay" },
   { label: "Gallery", href: "/#gallery" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Ads", href: "/app-ads.txt", openFile: true },
 ];
 
 export function Navbar() {
@@ -70,25 +70,35 @@ export function Navbar() {
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-7"
           >
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="relative font-heading text-sm font-semibold uppercase tracking-wider text-[#A1A1AA] transition-colors hover:text-white py-1 group"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-[#00D4FF] to-[#FF6B00] transition-all duration-300 group-hover:w-full" />
-              </Link>
-            ))}
+            {NAV_LINKS.map((item) =>
+              item.openFile ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative font-heading text-sm font-semibold uppercase tracking-wider text-[#A1A1AA] transition-colors hover:text-white py-1 group"
+                >
+                  {item.label}
+                  <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-[#00D4FF] to-[#FF6B00] transition-all duration-300 group-hover:w-full" />
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="relative font-heading text-sm font-semibold uppercase tracking-wider text-[#A1A1AA] transition-colors hover:text-white py-1 group"
+                >
+                  {item.label}
+                  <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-[#00D4FF] to-[#FF6B00] transition-all duration-300 group-hover:w-full" />
+                </Link>
+              )
+            )}
           </nav>
 
           {/* Desktop CTA + Mobile Menu Toggle */}
           <div className="flex items-center gap-3">
             <Link
               href="/#download"
-              onClick={() =>
-                trackEvent("download_cta_click", { placement: "navbar" })
-              }
               className="group relative hidden sm:inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#FF6B00] p-[1.5px] shadow-[0_0_24px_rgba(0,212,255,0.28)] transition-all duration-300 hover:shadow-[0_0_32px_rgba(0,212,255,0.48)] hover:scale-[1.03]"
             >
               <span className="relative flex items-center gap-2 rounded-[10.5px] bg-[#0B1020] px-4 py-2 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-colors duration-300 group-hover:bg-transparent">
@@ -150,17 +160,31 @@ export function Navbar() {
               className="flex flex-col gap-3 my-8"
               aria-label="Mobile links"
             >
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3.5 font-display text-lg font-semibold uppercase tracking-wide text-white hover:border-[#00D4FF]/50 hover:bg-[#00D4FF]/10 transition-colors"
-                >
-                  {item.label}
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                </Link>
-              ))}
+              {NAV_LINKS.map((item) =>
+                item.openFile ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3.5 font-display text-lg font-semibold uppercase tracking-wide text-white hover:border-[#00D4FF]/50 hover:bg-[#00D4FF]/10 transition-colors"
+                  >
+                    {item.label}
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3.5 font-display text-lg font-semibold uppercase tracking-wide text-white hover:border-[#00D4FF]/50 hover:bg-[#00D4FF]/10 transition-colors"
+                  >
+                    {item.label}
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                  </Link>
+                )
+              )}
               <div className="mt-2 grid grid-cols-2 gap-2.5">
                 <Link
                   href="/support"
@@ -182,10 +206,7 @@ export function Navbar() {
             <div className="space-y-3">
               <Link
                 href="/#download"
-                onClick={() => {
-                  trackEvent("download_cta_click", { placement: "mobile_menu" });
-                  setMobileOpen(false);
-                }}
+                onClick={() => setMobileOpen(false)}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#FF6B00] px-6 py-4 font-display text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_28px_rgba(0,212,255,0.35)]"
               >
                 <Download className="h-4 w-4" />
