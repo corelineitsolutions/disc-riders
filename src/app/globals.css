@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-arena-bg: #080b14;
+  --color-arena-surface: #111827;
+  --color-arena-blue: #00d4ff;
+  --color-arena-orange: #ff6b00;
+  --color-arena-purple: #7c3aed;
+  --color-arena-text: #ffffff;
+  --color-arena-muted: #a1a1aa;
+  --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-rajdhani), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --arena-bg: #080b14;
+  --arena-surface: #111827;
+  --arena-blue: #00d4ff;
+  --arena-orange: #ff6b00;
+  --arena-purple: #7c3aed;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #080b14;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #080b14;
+  color: #ffffff;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Gaming display typography utility */
+.font-display {
+  font-family: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-rajdhani), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Arena grid background */
+.arena-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Premium glassmorphism surface */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-strong {
+  background: rgba(12, 17, 30, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* Spin keyframes for lightweight CSS discs */
+@keyframes disc-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes disc-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-disc-cw {
+  animation: disc-spin-cw 8s linear infinite;
+}
+
+.animate-disc-cw-fast {
+  animation: disc-spin-cw 3.2s linear infinite;
+}
+
+.animate-disc-ccw {
+  animation: disc-spin-ccw 10s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-disc-cw,
+  .animate-disc-cw-fast,
+  .animate-disc-ccw {
+    animation: none !important;
+  }
+}
