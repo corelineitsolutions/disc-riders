@@ -30,11 +30,12 @@ const supportEmail =
 const privacyEmail =
   cleanEnv(process.env.NEXT_PUBLIC_PRIVACY_EMAIL) || supportEmail;
 const mobileNumber =
-  cleanEnv(process.env.NEXT_PUBLIC_MOBILE_NUMBER) || "862485112";
+  cleanEnv(process.env.NEXT_PUBLIC_MOBILE_NUMBER) || "8624851123";
 const officeAddress =
   cleanEnv(process.env.NEXT_PUBLIC_OFFICE_ADDRESS) ||
   "406 B Wing, City Vista Complex, Kharadi, Pune";
-const businessHours = cleanEnv(process.env.NEXT_PUBLIC_BUSINESS_HOURS) || "";
+const businessHours =
+  cleanEnv(process.env.NEXT_PUBLIC_BUSINESS_HOURS) || "10 AM to 6 PM";
 const mapsUrl =
   cleanEnv(process.env.NEXT_PUBLIC_MAPS_URL) ||
   "https://www.google.com/maps/search/?api=1&query=406+B+Wing+City+Vista+Complex+Kharadi+Pune";
